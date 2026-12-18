@@ -2,64 +2,31 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Dynamic Site</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 500px; margin: 40px auto; padding: 0 20px; }
-    .input-group { display: flex; gap: 8px; margin-bottom: 20px; }
-    input { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
-    button { padding: 10px 16px; background: #0070f3; color: white; border: none; border-radius: 6px; cursor: pointer; }
-    li { display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid #eee; }
-    .delete-btn { background: #e00; padding: 4px 10px; font-size: 12px; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My First Website</title>
+  <link rel="stylesheet" href="css/styles.css" type="text/css">
 </head>
 <body>
-
-  <h2>Dynamic Task Board</h2>
-  <div class="input-group">
-    <input type="text" id="taskInput" placeholder="Add a new item...">
-    <button onclick="addTask()">Add</button>
-  </div>
-  <ul id="taskList"></ul>
-
-  <script>
-    // Load saved items dynamically from browser storage
-    let tasks = JSON.parse(localStorage.getItem('myTasks')) || ['Launch my free website'];
-
-    function renderTasks() {
-      const list = document.getElementById('taskList');
-      list.innerHTML = ''; // Clear current view
-
-      tasks.forEach((task, index) => {
-        const li = document.createElement('li');
-        li.innerHTML = `
-          <span>${task}</span>
-          <button class="delete-btn" onclick="deleteTask(${index})">Delete</button>
-        `;
-        list.appendChild(li);
-      });
-
-      // Save updated state
-      localStorage.setItem('myTasks', JSON.stringify(tasks));
-    }
-
-    function addTask() {
-      const input = document.getElementById('taskInput');
-      if (input.value.trim() !== '') {
-        tasks.push(input.value.trim());
-        input.value = '';
-        renderTasks();
-      }
-    }
-
-    function deleteTask(index) {
-      tasks.splice(index, 1);
-      renderTasks();
-    }
-
-    // Initial render
-    renderTasks();
-  </script>
+  <header>
+    <h1>Hello, world!</h1>
+    <p>This site is built with HTML and CSS.</p>
+  </header>
+  <main>
+    <section>
+      <h2>About Me</h2>
+      <p>I am learning how to code websites from scratch.</p>
+    </section>
+    <section>
+      <h2>Projects</h2>
+      <ul>
+        <li>Portfolio landing page</li>
+        <li>Product showcase</li>
+        <li>Responsive blog layout</li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <p>Built with ❤️ using HTML & CSS.</p>
+  </footer>
 </body>
 </html>
-
